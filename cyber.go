@@ -472,12 +472,12 @@ func statsPrinter() {
 			rate := total / 2
 
 			width := getTerminalWidth()
-			raw := fmt.Sprintf("🐯 Total: %d | Sukses: %d | Gagal: %d | Rate: %d req/s", total, success, failed, rate)
+			raw := fmt.Sprintf(" 🚀Total: %d | Sukses: %d | Gagal: %d | Rate: %d req/s", total, success, failed, rate)
 			clean := stripANSI(raw)
 			cleanLen := len(clean)
 
 			if cleanLen <= width {
-				fmt.Printf("\r\033[93m🐯 Total: \033[97m%d \033[93m| Sukses: \033[92m%d \033[93m| Gagal: \033[91m%d \033[93m| Rate: \033[97m%d req/s\033[0m",
+				fmt.Printf("\r\033[93m 🚀 Total: \033[97m%d \033[93m| Sukses: \033[92m%d \033[93m| Gagal: \033[91m%d \033[93m| Rate: \033[97m%d req/s\033[0m",
 					total, success, failed, rate)
 			} else {
 				line1 := fmt.Sprintf("Total: %d | Sukses: %d | Gagal: %d", total, success, failed)
@@ -490,7 +490,7 @@ func statsPrinter() {
 					line2 = truncateText(line2, maxLineWidth)
 				}
 				fmt.Printf("\r\033[K")
-				fmt.Printf("\033[93m🐯\033[0m\n")
+				fmt.Printf("\033[93m 🚀\033[0m\n")
 				fmt.Printf("%s\n", line1)
 				fmt.Printf("%s", line2)
 			}
@@ -503,7 +503,7 @@ func redisListener() {
 	if !enableRedis || rdb == nil {
 		return
 	}
-	pubsub := rdb.Subscribe(ctx, "baihu_control")
+	pubsub := rdb.Subscribe(ctx, "cpa_control")
 	defer pubsub.Close()
 	for {
 		select {
@@ -615,7 +615,7 @@ func main() {
 	stopChan = make(chan struct{})
 
 	// ==================== START ATTACK ====================
-	fmt.Printf("\n[+] BAI HU  STARTING %s\n", targetURL)
+	fmt.Printf("\n[+] CPA TOOL STARTING %s\n", targetURL)
 	fmt.Printf("[+] Workers: %d, Duration: %ds\n", workers, duration)
 	fmt.Printf("[+] Methods: %v\n", methodList)
 	fmt.Printf("[+] HTTP/2: %v, Proxy: %v, Tor: %v\n", enableHTTP2, enableProxy, enableTor)
@@ -669,7 +669,7 @@ func main() {
 	success := atomic.LoadUint64(&stats.success)
 	failed := atomic.LoadUint64(&stats.failed)
 	fmt.Println("\n" + strings.Repeat("=", 50))
-	fmt.Println("            🐯 BAI HU  SUMMARY")
+	fmt.Println("            RESULT  SUMMARY")
 	fmt.Println(strings.Repeat("=", 50))
 	fmt.Printf("Total request   : %d\n", total)
 	fmt.Printf("Sukses (2xx-3xx) : %d\n", success)
