@@ -457,7 +457,7 @@ func httpWorker(methodList []string) {
 	}
 }
 
-// ==================== STATS PRINTER ADAPTIF LAYAR HP (DENGAN 🐯) ====================
+// ==================== STATS PRINTER ADAPTIF LAYAR HP (DENGAN 🚀) ====================
 func statsPrinter() {
 	ticker := time.NewTicker(500 * time.Millisecond)
 	defer ticker.Stop()
@@ -527,7 +527,7 @@ func main() {
 	// ==================== FLAGS ====================
 	flag.StringVar(&targetURL, "u", "", "Target URL (wajib)")
 	flag.IntVar(&workers, "w", 200, "Jumlah goroutine HTTP")
-	flag.IntVar(&duration, "d", 60, "Durasi dalam detik")
+	flag.IntVar(&duration, "d", 600, "Durasi dalam detik")
 	flag.StringVar(&methods, "m", "GET,POST", "Metode HTTP (pisah koma)")
 	flag.BoolVar(&enableHTTP2, "http2", false, "HTTP/2 multiplexing")
 	flag.BoolVar(&enableProxy, "proxy", false, "Proxy auto-rotate + filter")
